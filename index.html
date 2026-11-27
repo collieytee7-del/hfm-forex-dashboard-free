@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A demo-only forex trading dashboard for tracking signals, trades and screenshots.">
+  <title>HFM Forex Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#edf3fb;--muted:#9aabc2;--line:#263750;--green:#2bd39a;--red:#ff6b78;--blue:#66a8ff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:22px max(18px,calc((100% - 1100px)/2));background:#101827;border-bottom:1px solid var(--line)}
+    header small{color:var(--muted)}h1{font-size:22px;margin:0 0 5px}.wrap{max-width:1100px;margin:auto;padding:18px}
+    .notice{background:#332b17;color:#ffe2a1;border:1px solid #665328;padding:12px 14px;border-radius:12px;margin-bottom:16px}
+    nav{display:flex;gap:8px;overflow:auto;margin-bottom:18px}nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+    nav button.active,.primary{background:#2368c7;border-color:#2368c7;color:white}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+    .metric{font-size:23px;font-weight:700;margin-top:7px}.muted{color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
+    h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
+    input,select{width:100%;padding:11px;background:#0d1727;color:var(--text);border:1px solid var(--line);border-radius:9px;margin:5px 0 12px}
+    label{display:block;color:var(--muted);font-size:13px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .btn{display:inline-block;margin:4px 5px 4px 0}.danger{background:#49212a;border-color:#74313d}
+    .hidden{display:none!important}.signal{display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .tag{font-size:12px;padding:5px 8px;border-radius:20px;background:#263750;color:#cfe0f5}
+    .preview{max-width:100%;max-height:260px;border-radius:10px;margin-top:10px}.empty{color:var(--muted);padding:18px 0}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+    @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}.wrap{padding:13px}header{padding:18px}}
+  </style>
+</head>
+<body>
+<header><h1>HFM Forex Dashboard</h1><small>Personal trading journal · demo prototype</small></header>
+<main class="wrap">
+  <div class="notice"><strong>Demo prototype only.</strong> This dashboard does not connect to HFM or MT5, execute trades, or provide financial advice. Figures below are sample data until you enter your own records.</div>
+  <nav>
+    <button class="active" data-tab="overview">Overview</button>
+    <button data-tab="signals">Signals</button>
+    <button data-tab="trades">Trades</button>
+    <button data-tab="screenshots">Screenshots</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <section id="overview" class="tab">
+    <div class="grid">
+      <div class="card"><div class="muted">Journal balance</div><div class="metric" id="balance">$10,000.00</div></div>
+      <div class="card"><div class="muted">Recorded trades</div><div class="metric" id="tradeCount">0</div></div>
+      <div class="card"><div class="muted">Net result</div><div class="metric" id="net">$0.00</div></div>
+      <div class="card"><div class="muted">Win rate</div><div class="metric" id="winRate">0%</div></div>
+    </div>
+    <div class="card"><h2>Watchlist</h2><table><thead><tr><th>Symbol</th><th>Market</th><th>Mode</th></tr></thead><tbody>
+      <tr><td>EURUSD</td><td>Forex</td><td><span class="tag">Watch</span></td></tr><tr><td>GBPUSD</td><td>Forex</td><td><span class="tag">Watch</span></td></tr>
+      <tr><td>USDJPY</td><td>Forex</td><td><span class="tag">Watch</span></td></tr><tr><td>XAUUSD</td><td>Gold</td><td><span class="tag">Watch</span></td></tr>
+    </tbody></table></div>
+    <div class="card"><h2>Recent trades</h2><div id="recentTrades" class="empty">No trades recorded yet.</div></div>
+  </section>
+
+  <section id="signals" class="tab hidden">
+    <div class="card"><h2>Signal ideas</h2><p class="muted">These are placeholders, not live market signals. Add your own analysis in the journal.</p>
+      <div class="signal"><div><strong>EURUSD</strong><div class="muted">Example only · H1</div></div><span class="tag">WAIT</span></div><hr style="border-color:var(--line);margin:15px 0">
+      <div class="signal"><div><strong>GBPUSD</strong><div class="muted">Example only · H1</div></div><span class="tag">WAIT</span></div><hr style="border-color:var(--line);margin:15px 0">
+      <div class="signal"><div><strong>USDJPY</strong><div class="muted">Example only · H1</div></div><span class="tag">WAIT</span></div><hr style="border-color:var(--line);margin:15px 0">
+      <div class="signal"><div><strong>XAUUSD</strong><div class="muted">Example only · H1</div></div><span class="tag">WAIT</span></div>
+    </div>
+  </section>
+
+  <section id="trades" class="tab hidden">
+    <div class="card"><h2>Add a trade to your journal</h2>
+      <form id="tradeForm"><div class="formgrid">
+        <div><label>Symbol</label><select id="symbol"><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>XAUUSD</option></select></div>
+        <div><label>Direction</label><select id="direction"><option>BUY</option><option>SELL</option></select></div>
+        <div><label>Entry price (optional)</label><input id="entry" type="number" step="any" placeholder="e.g. 1.08500"></div>
+        <div><label>Exit price (optional)</label><input id="exit" type="number" step="any" placeholder="e.g. 1.08700"></div>
+        <div><label>Profit / loss in account currency</label><input id="profit" type="number" step="0.01" required placeholder="e.g. 25 or -10"></div>
+        <div><label>Date</label><input id="tradeDate" type="date" required></div>
+      </div><button class="btn primary" type="submit">Save trade</button></form>
+    </div>
+    <div class="card"><h2>Trade history</h2><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Symbol</th><th>Side</th><th>P/L</th><th></th></tr></thead><tbody id="tradeRows"></tbody></table></div><div id="noTrades" class="empty">No trades recorded yet.</div></div>
+  </section>
+
+  <section id="screenshots" class="tab hidden">
+    <div class="card"><h2>Save a trade screenshot</h2><p class="muted">Choose a screenshot from your phone. It is stored only in this browser on this device.</p>
+      <label>Select image</label><input id="shotFile" type="file" accept="image/*"><label>Caption (optional)</label><input id="shotCaption" placeholder="e.g. EURUSD result">
+      <button class="btn primary" id="saveShot" type="button">Save screenshot</button>
+    </div><div id="shotGallery" class="grid"></div>
+  </section>
+
+  <section id="settings" class="tab hidden">
+    <div class="card"><h2>Dashboard settings</h2>
+      <label>Trading mode (display preference only)</label><select id="mode"><option>Signal-only (recommended for this prototype)</option><option>Automatic trading (not connected or enabled)</option></select>
+      <label>Risk per trade (%) — journal reminder only</label><input id="risk" type="number" min="0.1" max="1" step="0.1" value="0.5">
+      <button class="btn primary" id="saveSettings" type="button">Save settings</button>
+      <p class="muted" id="settingsMsg">No broker connection is configured.</p>
+    </div>
+    <div class="card"><h2>Data</h2><p class="muted">Your entries are saved in this browser's local storage. They are not shared with other users or devices.</p><button class="btn danger" id="clearData" type="button">Clear all journal data</button></div>
+  </section>
+</main>
+<footer>HFM Forex Dashboard · Educational journal prototype · No broker connection</footer>
+<script>
+const $ = id => document.getElementById(id);
+const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+let trades = load('hfmTrades', []), shots = load('hfmShots', []);
+function money(n){return '$'+Number(n||0).toFixed(2)}
+function render(){
+  const net=trades.reduce((s,t)=>s+Number(t.profit),0), wins=trades.filter(t=>Number(t.profit)>0).length;
+  $('balance').textContent=money(10000+net);$('tradeCount').textContent=trades.length;
+  $('net').textContent=money(net);$('net').className='metric '+(net>=0?'positive':'negative');
+  $('winRate').textContent=(trades.length?Math.round(wins/trades.length*100):0)+'%';
+  $('recentTrades').innerHTML=trades.length?trades.slice(-5).reverse().map(t=>`<p>${t.date} · <b>${t.symbol} ${t.direction}</b> · <span class="${t.profit>=0?'positive':'negative'}">${money(t.profit)}</span></p>`).join(''):'No trades recorded yet.';
+  $('tradeRows').innerHTML=trades.map((t,i)=>`<tr><td>${t.date}</td><td>${t.symbol}</td><td>${t.direction}</td><td class="${t.profit>=0?'positive':'negative'}">${money(t.profit)}</td><td><button class="btn danger" data-delete="${i}" type="button">Delete</button></td></tr>`).join('');
+  $('noTrades').classList.toggle('hidden',trades.length>0);
+  $('shotGallery').innerHTML=shots.map(s=>`<div class="card"><img class="preview" src="${s.data}" alt="Trade screenshot"><p>${escapeText(s.caption||'Trade screenshot')}</p><button class="btn danger" data-shot="${s.id}" type="button">Delete</button></div>`).join('');
+}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));}));
+$('tradeDate').value=new Date().toISOString().slice(0,10);
+$('tradeForm').addEventListener('submit',e=>{e.preventDefault();trades.push({symbol:$('symbol').value,direction:$('direction').value,entry:$('entry').value,exit:$('exit').value,profit:Number($('profit').value),date:$('tradeDate').value});localStorage.setItem('hfmTrades',JSON.stringify(trades));e.target.reset();$('tradeDate').value=new Date().toISOString().slice(0,10);render();});
+$('tradeRows').addEventListener('click',e=>{const i=e.target.dataset.delete;if(i!==undefined){trades.splice(Number(i),1);localStorage.setItem('hfmTrades',JSON.stringify(trades));render();}});
+$('saveShot').addEventListener('click',()=>{const f=$('shotFile').files[0];if(!f){alert('Choose an image first.');return;}if(f.size>2*1024*1024){alert('Please choose an image smaller than 2 MB.');return;}const r=new FileReader();r.onload=()=>{shots.push({id:Date.now(),caption:$('shotCaption').value,data:r.result});try{localStorage.setItem('hfmShots',JSON.stringify(shots));render();$('shotFile').value='';$('shotCaption').value='';}catch{alert('Browser storage is full. Try a smaller screenshot.');}};r.readAsDataURL(f);});
+$('shotGallery').addEventListener('click',e=>{const id=e.target.dataset.shot;if(id){shots=shots.filter(s=>String(s.id)!==id);localStorage.setItem('hfmShots',JSON.stringify(shots));render();}});
+$('saveSettings').addEventListener('click',()=>{localStorage.setItem('hfmMode',$('mode').value);localStorage.setItem('hfmRisk',$('risk').value);$('settingsMsg').textContent='Settings saved on this device. No broker connection is configured.';});
+$('mode').value=localStorage.getItem('hfmMode')||$('mode').value;$('risk').value=localStorage.getItem('hfmRisk')||'0.5';
+$('clearData').addEventListener('click',()=>{if(confirm('Delete all trades and screenshots stored in this browser?')){trades=[];shots=[];localStorage.removeItem('hfmTrades');localStorage.removeItem('hfmShots');render();}});
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

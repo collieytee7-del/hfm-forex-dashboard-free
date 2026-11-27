@@ -1,0 +1,11 @@
+{
+  "name": "HFM Forex Dashboard",
+  "short_name": "HFM Dashboard",
+  "description": "Demo-only forex trading journal and dashboard",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": []
+}
